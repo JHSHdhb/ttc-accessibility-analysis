@@ -1,0 +1,64 @@
+{
+  "capture_workbook": "Twenty_Years_Notice_story_v11_map_controls.twbx",
+  "capture_workbook_sha256": "440be110c2cb35c5eb78dc5bb3798927c2c78af916b228cdbd67bf35e0eac50d",
+  "final_workbook": "Twenty_Years_Notice_story_Final.twbx",
+  "final_workbook_sha256": "b3d645033b3760bd19b799ce3d5eea06763a124f2fb941baa9c5ecff1de97fb1",
+  "scope": "Original Tableau captures, reused unchanged. Dashboard and worksheet definitions plus map data match the final workbook. These are not fresh exports from the final TWBX. Saved story-point states can differ.",
+  "final_story_p7_differences": [
+    "Different saved map extent",
+    "Wellesley saved as starting station instead of the captured Bloor-Yonge interaction state",
+    "Changed placement/text of interaction guidance and a line break in the outage note"
+  ],
+  "checks": [
+    {
+      "element": "dashboards/dashboard/P3 The deadline",
+      "sha256": "6c5c74185f25797b02c69f568b8b1219b6e520aed8dd025592a1be83ea7eef12",
+      "identical": true
+    },
+    {
+      "element": "dashboards/dashboard/P7 The ask",
+      "sha256": "553cea976fcf38281a822fdae82d10a76cedaada5a81cdea17e3043de9cdcfff",
+      "identical": true
+    },
+    {
+      "element": "worksheets/worksheet/P3 Map",
+      "sha256": "377013be3cd78cd22ea63af555b83fda8c8ff01873c307f89d27e73dde5ad59d",
+      "identical": true
+    },
+    {
+      "element": "worksheets/worksheet/P7 Map",
+      "sha256": "9339ddf57a370c82115996fcaf0764fac50bfe26b365f55703885e2227018dbf",
+      "identical": true
+    },
+    {
+      "element": "Data/story/land.geojson",
+      "sha256": "7af3b91f1e1a407725fa4d8c4cbdebc3b9ae21626bedf49da6ec70b9b36b1e0e",
+      "identical": true
+    },
+    {
+      "element": "Data/story/map_marks.csv",
+      "sha256": "bc230c56e7654a3e9aed48397c850c26c3a13b021d7672b68e70f63fa0a7447f",
+      "identical": true
+    }
+  ],
+  "images": [
+    {
+      "file": "01-deadline-map.jpg",
+      "source": "tableau/checks/map_interaction_v11/p3-after-pan.png",
+      "sha256": "dd1f1e94738b02e562efc3b1c11835db760a5abfb9071a5ad82cf4ddb9eeec55",
+      "width": 2940,
+      "height": 1838,
+      "edited": false,
+      "format_note": "Source file had a .png extension but contains JPEG data; bytes preserved with a matching .jpg extension."
+    },
+    {
+      "file": "02-trip-access-map.jpg",
+      "source": "tableau/checks/map_interaction_v11/p7-final-ready.png",
+      "sha256": "dc666cc7b0c1f4def7941b3bc2acbfb63a5b0c59a563917412b4e4cf01bc5203",
+      "width": 2940,
+      "height": 1838,
+      "edited": false,
+      "format_note": "Source file had a .png extension but contains JPEG data; bytes preserved with a matching .jpg extension."
+    }
+  ]
+}

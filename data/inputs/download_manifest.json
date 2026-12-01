@@ -1,0 +1,32 @@
+[
+  {
+    "file": "statcan_98100023_age_gender_2021.zip",
+    "url": "https://www150.statcan.gc.ca/n1/tbl/csv/98100023-eng.zip",
+    "bytes": 60176647,
+    "sha256": "509a95ea47c3bb1b2bf956e66659c847e0fe34aa40d6ea78387f286c7f0223cb"
+  },
+  {
+    "file": "ttc_accessibility_plan_2025.pdf",
+    "url": "https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Accessibility/2025-Accessibility-Plan-Status-Report.pdf",
+    "bytes": 285439,
+    "sha256": "456ed23d1f872ee62578a9d5c1782a39d795882de279b26c64090fcdc312ae4a"
+  },
+  {
+    "file": "ttc_accessibility_plan_dec2024.pdf",
+    "url": "https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2024/December-3/4_2024_2028_TTC_5_Year_Accessibility_Plan_and_WT_Transformation_Program_Update.pdf",
+    "bytes": 3155879,
+    "sha256": "b3417ca05e0e1e6e7a9c11688ba8f39d7ca217dc927ae582de475dd4de732a60"
+  },
+  {
+    "file": "ttc_gtfs.zip",
+    "url": "https://ckan0.cf.opendata.inter.prod-toronto.ca/dataset/7795b45e-e65a-4465-81fc-c36b9dfff169/resource/cfb6b2b8-6191-41e3-bda1-b175c51148cb/download/opendata_ttc_schedules.zip",
+    "bytes": 29042816,
+    "sha256": "d198496b0e71bb1bb56be81cac854c76edd99651b33fccea050590b6d5cf4818"
+  },
+  {
+    "file": "da_boundaries_toronto_york.geojson",
+    "url": "https://geo.statcan.gc.ca/geo_wa/rest/services/2021/Digital_boundary_files/MapServer/12/query?where=DAUID+LIKE+%273520%25%27+OR+DAUID+LIKE+%273519%25%27&outFields=DAUID%2CDGUID%2CLANDAREA&outSR=4326&f=geojson&resultRecordCount=6000&orderByFields=DAUID",
+    "bytes": 17645110,
+    "sha256": "1b0fe188f043125385a39fe4cbe43f0f20c28f5c0efea6ab0e819c18a357d58a"
+  }
+]

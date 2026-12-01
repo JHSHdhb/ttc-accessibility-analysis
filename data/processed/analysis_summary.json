@@ -1,0 +1,332 @@
+{
+  "baseline": {
+    "threshold_m": 800,
+    "da_count": 804,
+    "population_65_plus": 107910,
+    "population_all_ages": 696685,
+    "covered_65_plus": 98555,
+    "coverage_pct": 91.33073857844501,
+    "extra_distance_65_plus": 19190,
+    "extra_distance_da_count": 126
+  },
+  "sensitivity": [
+    {
+      "threshold_m": 500,
+      "da_count": 459,
+      "population_65_plus": 67645,
+      "population_all_ages": 436735,
+      "covered_65_plus": 57115,
+      "coverage_pct": 84.43343927858675,
+      "extra_distance_65_plus": 13710,
+      "extra_distance_da_count": 80
+    },
+    {
+      "threshold_m": 800,
+      "da_count": 804,
+      "population_65_plus": 107910,
+      "population_all_ages": 696685,
+      "covered_65_plus": 98555,
+      "coverage_pct": 91.33073857844501,
+      "extra_distance_65_plus": 19190,
+      "extra_distance_da_count": 126
+    },
+    {
+      "threshold_m": 1000,
+      "da_count": 1023,
+      "population_65_plus": 131480,
+      "population_all_ages": 848635,
+      "covered_65_plus": 122880,
+      "coverage_pct": 93.45908122908428,
+      "extra_distance_65_plus": 23460,
+      "extra_distance_da_count": 162
+    }
+  ],
+  "input_provenance": {
+    "snapshot_date": "2026-11-25",
+    "gtfs_subset_rows": {
+      "routes.txt": 3,
+      "trips.txt": 4750,
+      "stop_times.txt": 121298,
+      "stops.txt": 148
+    },
+    "gtfs_note": "Filtered source rows for Lines 1/2/4; geometry only. Original feed SHA256 is in download_manifest.json.",
+    "census_note": "Previously extracted published values, preserving suppression symbols. Re-extraction code and original national ZIP checksum are provided. The national ZIP is not bundled.",
+    "census_original_sha256": "509a95ea47c3bb1b2bf956e66659c847e0fe34aa40d6ea78387f286c7f0223cb",
+    "city_basemap": {
+      "file": "city_historical_140.geojson",
+      "url": "https://ckan0.cf.opendata.inter.prod-toronto.ca/dataset/fc443770-ef0a-4025-9c2c-2cb558bfab00/resource/9994da8e-5d35-438b-bfc4-eef14d09e035/download/neighbourhoods-historical-140-4326.geojson",
+      "bytes": 2007772,
+      "sha256": "7a913944c4bfacc0d454e1f737bc6805af573573bf7227805362bb8893dae5e7"
+    },
+    "files": {
+      "census_age_toronto_york.json": "4dd5d68b8c6eb8245a25ad9f357fa1b05d8d73b03f2649c3525300ff6931f40c",
+      "da_boundaries_toronto_york.geojson.gz": "5f179c66458672e0a65bbfa2306ce018ee852b73029e1ab604fbd8829cc0837d",
+      "download_manifest.json": "26c32595cced9ee3890252dc530417d2db75360881d3adeb9be4e300f1d1fbdf",
+      "neighbourhoods_140.geojson.gz": "f37ecf7f0447972053bee1319cc69843c09e0159d7368ffa434039347ede8280",
+      "ttc_easier_access_dec2024.pdf": "088a4408e0c06a01105e0822385e3e91ced66908c5351de9684cd6b27809c99a",
+      "ttc_gtfs.zip": "63c099cbf023c469c06c9beae75a4a345c8dfdeb025b388dc6e194542a1d6d2a"
+    }
+  },
+  "fully_accessible_station_sensitivity": {
+    "threshold_m": 800,
+    "da_count": 804,
+    "population_65_plus": 107910,
+    "population_all_ages": 696685,
+    "covered_65_plus": 98445,
+    "coverage_pct": 91.2288017792605,
+    "extra_distance_65_plus": 19960,
+    "extra_distance_da_count": 135
+  },
+  "population_weighted_age_share": 0.15489066077208494,
+  "pearson_r": 0.06209319946946768,
+  "spearman_rho": 0.07273285024047403,
+  "max_gap_m": 1890.6271222881203,
+  "max_age_share": 0.9491525423728814,
+  "older_population_zero_da_count": 1,
+  "geographic_da_count": 4927,
+  "valid_population_da_count": 4913,
+  "excluded": [
+    {
+      "DAUID": "35190039",
+      "reason": "Age count unavailable/suppressed",
+      "published": {
+        "Total - Age": "",
+        "65 years and over": ""
+      }
+    },
+    {
+      "DAUID": "35190040",
+      "reason": "Age count unavailable/suppressed",
+      "published": {
+        "Total - Age": "",
+        "65 years and over": ""
+      }
+    },
+    {
+      "DAUID": "35191046",
+      "reason": "Age count unavailable/suppressed",
+      "published": {
+        "Total - Age": "",
+        "65 years and over": ""
+      }
+    },
+    {
+      "DAUID": "35191328",
+      "reason": "Age count unavailable/suppressed",
+      "published": {
+        "Total - Age": "",
+        "65 years and over": ""
+      }
+    },
+    {
+      "DAUID": "35200313",
+      "reason": "Age count unavailable/suppressed",
+      "published": {
+        "Total - Age": "",
+        "65 years and over": ""
+      }
+    },
+    {
+      "DAUID": "35200829",
+      "reason": "Age count unavailable/suppressed",
+      "published": {
+        "Total - Age": "",
+        "65 years and over": ""
+      }
+    },
+    {
+      "DAUID": "35203185",
+      "reason": "Non-positive total age population",
+      "published": {
+        "Total - Age": "0",
+        "65 years and over": "0"
+      }
+    },
+    {
+      "DAUID": "35203649",
+      "reason": "Age count unavailable/suppressed",
+      "published": {
+        "Total - Age": "",
+        "65 years and over": ""
+      }
+    },
+    {
+      "DAUID": "35204258",
+      "reason": "Age count unavailable/suppressed",
+      "published": {
+        "Total - Age": "",
+        "65 years and over": ""
+      }
+    },
+    {
+      "DAUID": "35204790",
+      "reason": "Age count unavailable/suppressed",
+      "published": {
+        "Total - Age": "",
+        "65 years and over": ""
+      }
+    },
+    {
+      "DAUID": "35204854",
+      "reason": "Age count unavailable/suppressed",
+      "published": {
+        "Total - Age": "",
+        "65 years and over": ""
+      }
+    },
+    {
+      "DAUID": "35204860",
+      "reason": "Age count unavailable/suppressed",
+      "published": {
+        "Total - Age": "",
+        "65 years and over": ""
+      }
+    },
+    {
+      "DAUID": "35204878",
+      "reason": "Age count unavailable/suppressed",
+      "published": {
+        "Total - Age": "",
+        "65 years and over": ""
+      }
+    },
+    {
+      "DAUID": "35204899",
+      "reason": "Age count unavailable/suppressed",
+      "published": {
+        "Total - Age": "",
+        "65 years and over": ""
+      }
+    }
+  ],
+  "cases": [
+    {
+      "DAUID": "35203521",
+      "DGUID": "2021S051235203521",
+      "municipality": "Toronto",
+      "population_total_age": 1660,
+      "population_65_plus": 655,
+      "share_65_plus": 0.39457831325301207,
+      "representative_lon": -79.28627224273941,
+      "representative_lat": 43.713274438446945,
+      "representative_method": "Area centroid (UTM 17N)",
+      "land_area_sq_km": 0.3654,
+      "nearest_subway": "Warden",
+      "nearest_subway_m": 621.6268584335716,
+      "nearest_elevator_station": "Victoria Park",
+      "elevator_distance_m": 2050.871660851699,
+      "access_gap_m": 1429.2448024181272,
+      "full_station_elevator_distance_m": 2050.871660851699,
+      "within_800m": 1,
+      "elevator_within_800m": 0,
+      "case_number": "1",
+      "case_label": "1  Warden area",
+      "status_date": "2025-01-01",
+      "census_year": 2021
+    },
+    {
+      "DAUID": "35204668",
+      "DGUID": "2021S051235204668",
+      "municipality": "Toronto",
+      "population_total_age": 1200,
+      "population_65_plus": 485,
+      "share_65_plus": 0.4041666666666667,
+      "representative_lon": -79.52678082652506,
+      "representative_lat": 43.649264889813715,
+      "representative_method": "Area centroid (UTM 17N)",
+      "land_area_sq_km": 0.056,
+      "nearest_subway": "Islington",
+      "nearest_subway_m": 479.4357607777704,
+      "nearest_elevator_station": "Royal York",
+      "elevator_distance_m": 1389.6415847016235,
+      "access_gap_m": 910.2058239238531,
+      "full_station_elevator_distance_m": 1389.6415847016235,
+      "within_800m": 1,
+      "elevator_within_800m": 0,
+      "case_number": "2",
+      "case_label": "2  Islington area",
+      "status_date": "2025-01-01",
+      "census_year": 2021
+    },
+    {
+      "DAUID": "35202879",
+      "DGUID": "2021S051235202879",
+      "municipality": "Toronto",
+      "population_total_age": 1240,
+      "population_65_plus": 465,
+      "share_65_plus": 0.375,
+      "representative_lon": -79.38654804774718,
+      "representative_lat": 43.680583164378376,
+      "representative_method": "Area centroid (UTM 17N)",
+      "land_area_sq_km": 0.3511,
+      "nearest_subway": "Summerhill",
+      "nearest_subway_m": 428.36048454681827,
+      "nearest_elevator_station": "St Clair",
+      "elevator_distance_m": 991.7100119171334,
+      "access_gap_m": 563.3495273703152,
+      "full_station_elevator_distance_m": 991.7100119171334,
+      "within_800m": 1,
+      "elevator_within_800m": 0,
+      "case_number": "3",
+      "case_label": "3  Summerhill area",
+      "status_date": "2025-01-01",
+      "census_year": 2021
+    }
+  ],
+  "sources": [
+    {
+      "file": "statcan_98100023_age_gender_2021.zip",
+      "url": "https://www150.statcan.gc.ca/n1/tbl/csv/98100023-eng.zip",
+      "bytes": 60176647,
+      "sha256": "509a95ea47c3bb1b2bf956e66659c847e0fe34aa40d6ea78387f286c7f0223cb"
+    },
+    {
+      "file": "ttc_accessibility_plan_2025.pdf",
+      "url": "https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Accessibility/2025-Accessibility-Plan-Status-Report.pdf",
+      "bytes": 285439,
+      "sha256": "456ed23d1f872ee62578a9d5c1782a39d795882de279b26c64090fcdc312ae4a"
+    },
+    {
+      "file": "ttc_accessibility_plan_dec2024.pdf",
+      "url": "https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2024/December-3/4_2024_2028_TTC_5_Year_Accessibility_Plan_and_WT_Transformation_Program_Update.pdf",
+      "bytes": 3155879,
+      "sha256": "b3417ca05e0e1e6e7a9c11688ba8f39d7ca217dc927ae582de475dd4de732a60"
+    },
+    {
+      "file": "ttc_gtfs.zip",
+      "url": "https://ckan0.cf.opendata.inter.prod-toronto.ca/dataset/7795b45e-e65a-4465-81fc-c36b9dfff169/resource/cfb6b2b8-6191-41e3-bda1-b175c51148cb/download/opendata_ttc_schedules.zip",
+      "bytes": 29042816,
+      "sha256": "d198496b0e71bb1bb56be81cac854c76edd99651b33fccea050590b6d5cf4818"
+    },
+    {
+      "file": "da_boundaries_toronto_york.geojson",
+      "url": "https://geo.statcan.gc.ca/geo_wa/rest/services/2021/Digital_boundary_files/MapServer/12/query?where=DAUID+LIKE+%273520%25%27+OR+DAUID+LIKE+%273519%25%27&outFields=DAUID%2CDGUID%2CLANDAREA&outSR=4326&f=geojson&resultRecordCount=6000&orderByFields=DAUID",
+      "bytes": 17645110,
+      "sha256": "1b0fe188f043125385a39fe4cbe43f0f20c28f5c0efea6ab0e819c18a357d58a"
+    },
+    {
+      "file": "ttc_easier_access_dec2024.pdf",
+      "url": "https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2024/December-3/5_EA_Phase_III_Project_Status_Update_December_2024.pdf",
+      "bytes": 180329,
+      "sha256": "088a4408e0c06a01105e0822385e3e91ced66908c5351de9684cd6b27809c99a"
+    }
+  ],
+  "methods": {
+    "population": "Published 2021 Census Table 98-10-0023-01: Total - Gender, Total - Age and 65 years and over. 100% data; random rounding in published counts.",
+    "point": "Centroid of the 2021 digital DA polygon in EPSG:32617; interior point if centroid is outside. Computed area representative point, NOT a population-weighted or official GAF representative point.",
+    "distances": "WGS84 ellipsoidal straight-line geodesic metres to platform-average station proxies; not entrances or walking/rolling routes.",
+    "station_geometry": "Current public TTC GTFS used ONLY for coordinates on Lines 1/2/4. January 2025 station names restored. Spadina represented by two line-specific sites; all other interchanges counted once.",
+    "status": "December 3, 2024 TTC report pp1-2 and Appendix A p12; January 30, 2025 ACAT minutes confirm High Park is next. Spadina Line 2 accessible since 1997; Line 1 opened September 29, 2026. 57 fully accessible stations plus existing Spadina Line 2.",
+    "cohort": "Toronto and York Region 2021 DAs whose representative point is within 800 m of any subway site. Each DA counted once. All its age-65+ population assigned to that point; no areal population interpolation.",
+    "coverage": "Sum(age65+) where nearest elevator-equipped site <=800 m / sum(age65+) where nearest any subway site <=800 m.",
+    "extra_distance": "Sum(age65+) among included DAs with d_elevator > d_any (numerical tolerance 1e-6 m). Does not imply every resident needs step-free access or uses the subway.",
+    "cases": "Among included DAs with age65+ share at least cohort-wide share and gap >=500 m: largest age65+ populations, one per nearest station; top three.",
+    "limitations": "Ecological spatial estimate with 2021 residents and January 2025 infrastructure. Ignores elevator outages, accessible buses, trip destinations, route connectivity, street obstacles, slopes, entrance position and within-DA population distribution. Age is not disability status. Associations are descriptive, not causal.",
+    "census_source": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=9810002301",
+    "spadina_sources": [
+      "https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2010/February-17/Reports/Accessible_Transit_S.pdf",
+      "https://www.ttc.ca/about-the-ttc/projects-and-plans/Spadina"
+    ],
+    "january_verification": "https://www.ttc.ca/All-public-meetings/advisory-committee-on-accessible-transit---acat/2025/Meeting-415-January-30"
+  }
+}

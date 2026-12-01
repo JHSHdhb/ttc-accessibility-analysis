@@ -1,0 +1,26 @@
+{
+  "snapshot_date": "2026-11-25",
+  "gtfs_subset_rows": {
+    "routes.txt": 3,
+    "trips.txt": 4750,
+    "stop_times.txt": 121298,
+    "stops.txt": 148
+  },
+  "gtfs_note": "Filtered source rows for Lines 1/2/4; geometry only. Original feed SHA256 is in download_manifest.json.",
+  "census_note": "Previously extracted published values, preserving suppression symbols. Re-extraction code and original national ZIP checksum are provided. The national ZIP is not bundled.",
+  "census_original_sha256": "509a95ea47c3bb1b2bf956e66659c847e0fe34aa40d6ea78387f286c7f0223cb",
+  "city_basemap": {
+    "file": "city_historical_140.geojson",
+    "url": "https://ckan0.cf.opendata.inter.prod-toronto.ca/dataset/fc443770-ef0a-4025-9c2c-2cb558bfab00/resource/9994da8e-5d35-438b-bfc4-eef14d09e035/download/neighbourhoods-historical-140-4326.geojson",
+    "bytes": 2007772,
+    "sha256": "7a913944c4bfacc0d454e1f737bc6805af573573bf7227805362bb8893dae5e7"
+  },
+  "files": {
+    "census_age_toronto_york.json": "4dd5d68b8c6eb8245a25ad9f357fa1b05d8d73b03f2649c3525300ff6931f40c",
+    "da_boundaries_toronto_york.geojson.gz": "5f179c66458672e0a65bbfa2306ce018ee852b73029e1ab604fbd8829cc0837d",
+    "download_manifest.json": "26c32595cced9ee3890252dc530417d2db75360881d3adeb9be4e300f1d1fbdf",
+    "neighbourhoods_140.geojson.gz": "f37ecf7f0447972053bee1319cc69843c09e0159d7368ffa434039347ede8280",
+    "ttc_easier_access_dec2024.pdf": "088a4408e0c06a01105e0822385e3e91ced66908c5351de9684cd6b27809c99a",
+    "ttc_gtfs.zip": "63c099cbf023c469c06c9beae75a4a345c8dfdeb025b388dc6e194542a1d6d2a"
+  }
+}

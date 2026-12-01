@@ -1,0 +1,62 @@
+{
+  "passed": true,
+  "checks": [
+    {
+      "check": "Archived input checksums",
+      "passed": true,
+      "mismatches": []
+    },
+    {
+      "check": "4,927 source DAs accounted for",
+      "passed": true
+    },
+    {
+      "check": "804 unique DAs selected by the 800 m threshold",
+      "passed": true
+    },
+    {
+      "check": "71 station sites, 70 stations, 58 elevator sites",
+      "passed": true
+    },
+    {
+      "check": "Spadina's two lines have different historical accessibility",
+      "passed": true
+    },
+    {
+      "check": "Distances and threshold flags are internally consistent",
+      "passed": true
+    },
+    {
+      "check": "Headline results: 107,910 older residents; 98,555 covered; 19,190 with a distance gap",
+      "passed": true
+    },
+    {
+      "check": "Published zero remains an observed zero",
+      "passed": true
+    },
+    {
+      "check": "Final Tableau package ZIP integrity",
+      "passed": true
+    },
+    {
+      "check": "Recomputed CSV matches every field of the final workbook input",
+      "passed": true,
+      "mismatches": [],
+      "byte_identical": false
+    },
+    {
+      "check": "Rebuilt basemap matches the final workbook",
+      "passed": true,
+      "byte_identical": true,
+      "feature_count": 140
+    }
+  ],
+  "workbook_sha256": "b3d645033b3760bd19b799ce3d5eea06763a124f2fb941baa9c5ecff1de97fb1",
+  "environment": {
+    "python": "3.12.14",
+    "numpy": "2.5.5",
+    "shapely": "2.2.0",
+    "pyproj": "3.8.0"
+  },
+  "verification_scope": "Recomputed from bundled source extracts; compared against original final TWBX. National Census ZIP re-download is a separate optional verification."
+}
