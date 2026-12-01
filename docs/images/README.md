@@ -1,12 +1,15 @@
-# Tableau map screenshots
+# Tableau story: pages 1-7
 
-The README includes two original Tableau presentation captures:
+**[View the complete seven-page story (PDF)](Tableau_Story_1-7.pdf)**
 
-1. **01-deadline-map.jpg** — P3, January 2025 accessibility, after panning the interactive map.
-2. **02-trip-access-map.jpg** — P7, possible step-free trips with Bloor-Yonge selected as the starting station.
+The PDF combines the seven screenshots supplied on November 30, 2026, in narrative order. Each page contains one complete screenshot at its original aspect ratio. Images are embedded at full resolution without cropping or retouching.
 
-Both are complete 2940 × 1838 captures from `Twenty_Years_Notice_story_v11_map_controls.twbx`, retained from the project's Tableau interaction checks. Their original bytes have been preserved. Although the source files used `.png` extensions, they contain JPEG data; the repository uses the correct `.jpg` extensions. No visual content has been generated or retouched.
+1. [A trip needs two elevators](01-one-trip.png)
+2. [2005: a 20-year deadline](02-the-promise.png)
+3. [January 2025: 13 stations missed](03-the-deadline.png)
+4. [Half the pace it needed](04-the-pace.png)
+5. [Quiet stations waited longest](05-the-wait.png)
+6. [Subway near, elevator far](06-the-access-gap.png)
+7. [Count trips, not stations](07-the-ask.png)
 
-The P3 and P7 dashboard XML, their map worksheet XML, and the embedded `map_marks.csv` and `land.geojson` were compared with `Twenty_Years_Notice_story_Final.twbx`: all six comparisons are identical. The [provenance record](provenance.json) contains their hashes and the image hashes.
-
-These are not fresh exports from the final `.twbx`. The final story's P7 saved state has a different map extent, selects Wellesley, and adjusts interaction guidance and a line break. The screenshots show earlier interactive states of the same dashboards. The source date and complete map legends remain visible.
+The two earlier `.jpg` map captures and their [provenance record](provenance.json) remain archived here; the main README now links to the complete story PDF.

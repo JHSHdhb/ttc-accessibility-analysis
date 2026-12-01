@@ -4,21 +4,13 @@
 
 How much farther was the nearest elevator-equipped subway station than the nearest subway station on January 1, 2025? This project combines 2021 Census age counts, dissemination-area (DA) boundaries, TTC station coordinates, and historical accessibility records to estimate that gap for older residents.
 
-[Open the final Tableau workbook](tableau/Twenty_Years_Notice_story_Final.twbx) · [Read the calculation code](scripts/build_access_gap.py) · [View verification results](reports/validation.json)
+**[View the complete Tableau story (PDF, pages 1-7)](docs/images/Tableau_Story_1-7.pdf)**
+
+[Download the Tableau workbook](tableau/Twenty_Years_Notice_story_Final.twbx) · [Read the calculation code](scripts/build_access_gap.py) · [View verification results](reports/validation.json)
 
 **Python · Shapely · pyproj · NumPy · Tableau**
 
 The analysis identifies **804 DAs** within 800 metres of a subway station, containing **107,910 residents aged 65+**. Of those residents, **98,555 (91.3%)** live in DAs whose representative point is also within 800 metres of an elevator-equipped station. **19,190** live in DAs with a positive distance gap. The last two measures overlap: a longer distance can still be within 800 metres.
-
-**The deadline:** 57 of 70 stations had full step-free access on January 1, 2025. Red rings identify the 13 that did not.
-
-![Tableau map of January 2025 subway accessibility, with 13 stations highlighted](docs/images/01-deadline-map.jpg)
-
-**Trip access:** the later project snapshot shows 66 accessible stations and 89% of ordered station pairs with accessible endpoints. The interactive map lets readers choose a starting station; the screenshot shows Bloor-Yonge.
-
-![Tableau interactive station map showing step-free trip access from Bloor-Yonge](docs/images/02-trip-access-map.jpg)
-
-These are archived Tableau captures of the map dashboards retained in the final workbook. Their dashboard definitions and map data match the final file; the final story's saved zoom, starting station, and some annotations differ. [Screenshot provenance](docs/images/README.md).
 
 ## Reproduce the analysis
 
