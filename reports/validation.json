@@ -35,6 +35,10 @@
       "passed": true
     },
     {
+      "check": "Tableau workbook matches the recorded label source",
+      "passed": true
+    },
+    {
       "check": "Final Tableau package ZIP integrity",
       "passed": true
     },
@@ -45,18 +49,30 @@
       "byte_identical": false
     },
     {
+      "check": "Three highlighted areas match story point 6 in rank order",
+      "passed": true,
+      "dauids": [
+        "35204101",
+        "35203521",
+        "35204668"
+      ]
+    },
+    {
       "check": "Rebuilt basemap matches the final workbook",
       "passed": true,
       "byte_identical": true,
-      "feature_count": 140
+      "feature_count": 188,
+      "neighbourhoods": 140,
+      "label_boxes": 48
     }
   ],
-  "workbook_sha256": "b3d645033b3760bd19b799ce3d5eea06763a124f2fb941baa9c5ecff1de97fb1",
+  "workbook": "tableau/Twenty Years' Notice - Tableau Workbook.twbx",
+  "workbook_sha256": "086f897e81921a3e54b6648cdefa094a6bf2dc14638fc17af843704696b179a4",
   "environment": {
-    "python": "3.12.14",
+    "python": "3.12.16",
     "numpy": "2.5.5",
     "shapely": "2.2.0",
     "pyproj": "3.8.0"
   },
-  "verification_scope": "Recomputed from bundled source extracts; compared against original final TWBX. National Census ZIP re-download is a separate optional verification."
+  "verification_scope": "Recomputed the 800 m cohort from bundled sources and compared it with the packaged Tableau data. The basemap includes archived Tableau label boxes. Downloading the national Census ZIP is optional."
 }

@@ -58,11 +58,18 @@
       "bytes": 2007772,
       "sha256": "7a913944c4bfacc0d454e1f737bc6805af573573bf7227805362bb8893dae5e7"
     },
+    "tableau_label_boxes": {
+      "source": "tableau/Twenty Years' Notice - Tableau Workbook.twbx",
+      "member": "Data/story/land.geojson",
+      "workbook_sha256": "086f897e81921a3e54b6648cdefa094a6bf2dc14638fc17af843704696b179a4",
+      "selection": "48 features with nb_name starting with 'box|', in workbook order. These are label backgrounds for story points 2 and 7."
+    },
     "files": {
       "census_age_toronto_york.json": "4dd5d68b8c6eb8245a25ad9f357fa1b05d8d73b03f2649c3525300ff6931f40c",
       "da_boundaries_toronto_york.geojson.gz": "5f179c66458672e0a65bbfa2306ce018ee852b73029e1ab604fbd8829cc0837d",
       "download_manifest.json": "26c32595cced9ee3890252dc530417d2db75360881d3adeb9be4e300f1d1fbdf",
       "neighbourhoods_140.geojson.gz": "f37ecf7f0447972053bee1319cc69843c09e0159d7368ffa434039347ede8280",
+      "tableau_label_boxes.geojson": "b0dc74a90283848555ff4049e4f06bf78d68416b2946e502051599d0f6381461",
       "ttc_easier_access_dec2024.pdf": "088a4408e0c06a01105e0822385e3e91ced66908c5351de9684cd6b27809c99a",
       "ttc_gtfs.zip": "63c099cbf023c469c06c9beae75a4a345c8dfdeb025b388dc6e194542a1d6d2a"
     }
@@ -201,6 +208,30 @@
   ],
   "cases": [
     {
+      "DAUID": "35204101",
+      "DGUID": "2021S051235204101",
+      "municipality": "Toronto",
+      "population_total_age": 8120,
+      "population_65_plus": 1180,
+      "share_65_plus": 0.14532019704433496,
+      "representative_lon": -79.52881162229961,
+      "representative_lat": 43.64469680351154,
+      "representative_method": "Area centroid (UTM 17N)",
+      "land_area_sq_km": 0.21960000000000002,
+      "nearest_subway": "Islington",
+      "nearest_subway_m": 384.61025137085636,
+      "nearest_elevator_station": "Kipling",
+      "elevator_distance_m": 976.28798011541,
+      "access_gap_m": 591.6777287445536,
+      "full_station_elevator_distance_m": 976.28798011541,
+      "within_800m": 1,
+      "elevator_within_800m": 0,
+      "case_number": "1",
+      "case_label": "Islington area",
+      "status_date": "2025-01-01",
+      "census_year": 2021
+    },
+    {
       "DAUID": "35203521",
       "DGUID": "2021S051235203521",
       "municipality": "Toronto",
@@ -219,8 +250,8 @@
       "full_station_elevator_distance_m": 2050.871660851699,
       "within_800m": 1,
       "elevator_within_800m": 0,
-      "case_number": "1",
-      "case_label": "1  Warden area",
+      "case_number": "2",
+      "case_label": "Warden area",
       "status_date": "2025-01-01",
       "census_year": 2021
     },
@@ -243,32 +274,8 @@
       "full_station_elevator_distance_m": 1389.6415847016235,
       "within_800m": 1,
       "elevator_within_800m": 0,
-      "case_number": "2",
-      "case_label": "2  Islington area",
-      "status_date": "2025-01-01",
-      "census_year": 2021
-    },
-    {
-      "DAUID": "35202879",
-      "DGUID": "2021S051235202879",
-      "municipality": "Toronto",
-      "population_total_age": 1240,
-      "population_65_plus": 465,
-      "share_65_plus": 0.375,
-      "representative_lon": -79.38654804774718,
-      "representative_lat": 43.680583164378376,
-      "representative_method": "Area centroid (UTM 17N)",
-      "land_area_sq_km": 0.3511,
-      "nearest_subway": "Summerhill",
-      "nearest_subway_m": 428.36048454681827,
-      "nearest_elevator_station": "St Clair",
-      "elevator_distance_m": 991.7100119171334,
-      "access_gap_m": 563.3495273703152,
-      "full_station_elevator_distance_m": 991.7100119171334,
-      "within_800m": 1,
-      "elevator_within_800m": 0,
       "case_number": "3",
-      "case_label": "3  Summerhill area",
+      "case_label": "Islington area",
       "status_date": "2025-01-01",
       "census_year": 2021
     }
@@ -320,7 +327,7 @@
     "cohort": "Toronto and York Region 2021 DAs whose representative point is within 800 m of any subway site. Each DA counted once. All its age-65+ population assigned to that point; no areal population interpolation.",
     "coverage": "Sum(age65+) where nearest elevator-equipped site <=800 m / sum(age65+) where nearest any subway site <=800 m.",
     "extra_distance": "Sum(age65+) among included DAs with d_elevator > d_any (numerical tolerance 1e-6 m). Does not imply every resident needs step-free access or uses the subway.",
-    "cases": "Among included DAs with age65+ share at least cohort-wide share and gap >=500 m: largest age65+ populations, one per nearest station; top three.",
+    "cases": "The three DAs in the 800 m cohort with the most residents aged 65+ and an access gap over 500 m. Ties favour a larger gap, then a lower DAUID.",
     "limitations": "Ecological spatial estimate with 2021 residents and January 2025 infrastructure. Ignores elevator outages, accessible buses, trip destinations, route connectivity, street obstacles, slopes, entrance position and within-DA population distribution. Age is not disability status. Associations are descriptive, not causal.",
     "census_source": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=9810002301",
     "spadina_sources": [

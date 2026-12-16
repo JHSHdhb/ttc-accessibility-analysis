@@ -82,7 +82,10 @@ def main():
           and math.isclose(summary["baseline"]["coverage_pct"], covered / older * 100, abs_tol=1e-9))
     check("Published zero remains an observed zero", sum(int(r["population_65_plus"]) == 0 for r in cohort) == 1)
 
-    workbook = ROOT / "tableau/Twenty_Years_Notice_story_Final.twbx"
+    label_source = provenance["tableau_label_boxes"]
+    workbook = ROOT / label_source["source"]
+    workbook_sha256 = sha256(workbook.read_bytes())
+    check("Tableau workbook matches the recorded label source", workbook_sha256 == label_source["workbook_sha256"])
     with zipfile.ZipFile(workbook) as archive:
         check("Final Tableau package ZIP integrity", archive.testzip() is None)
         embedded = archive.read("Data/climax_2025/da_access_gap_800m.csv")
@@ -102,18 +105,30 @@ def main():
               len(expected) == len(reference) == len(cohort) and not mismatches
               and set(reference[0]) == set(cohort[0]), mismatches=mismatches[:20],
               byte_identical=embedded == (OUT / "da_access_gap_800m.csv").read_bytes())
-        land = archive.read("Data/story/land.geojson")
+        cases = read_csv(OUT / "highlighted_cases.csv")
+        highlighted = sorted((r for r in cohort if r["case_number"]), key=lambda r: r["case_number"])
+        check("Three highlighted areas match story point 6 in rank order",
+              len(cases) == 3 and cases == highlighted
+              and [r["DAUID"] for r in cases] == [r["DAUID"] for r in summary["cases"]]
+              and all(expected.get(r["DAUID"], {}).get("case_number") == str(i)
+                      for i, r in enumerate(cases, 1)),
+              dauids=[r["DAUID"] for r in cases])
+        land = archive.read(label_source["member"])
         generated_land = (OUT / "land.geojson").read_bytes()
-        check("Rebuilt basemap matches the final workbook", json.loads(land) == json.loads(generated_land),
-              byte_identical=land == generated_land, feature_count=len(json.loads(land)["features"]))
+        features = json.loads(land)["features"]
+        boxes = sum(f["properties"]["nb_name"].startswith("box|") for f in features)
+        check("Rebuilt basemap matches the final workbook", json.loads(land) == json.loads(generated_land)
+              and len(features) - boxes == 140 and boxes == 48, byte_identical=land == generated_land,
+              feature_count=len(features), neighbourhoods=len(features) - boxes, label_boxes=boxes)
 
     report = {
         "passed": all(c["passed"] for c in checks),
         "checks": checks,
-        "workbook_sha256": sha256(workbook.read_bytes()),
+        "workbook": workbook.relative_to(ROOT).as_posix(),
+        "workbook_sha256": workbook_sha256,
         "environment": {"python": platform.python_version(), "numpy": numpy.__version__,
                         "shapely": shapely.__version__, "pyproj": pyproj.__version__},
-        "verification_scope": "Recomputed from bundled source extracts; compared against original final TWBX. National Census ZIP re-download is a separate optional verification.",
+        "verification_scope": "Recomputed the 800 m cohort from bundled sources and compared it with the packaged Tableau data. The basemap includes archived Tableau label boxes. Downloading the national Census ZIP is optional.",
     }
     (ROOT / "reports").mkdir(exist_ok=True)
     (ROOT / "reports/validation.json").write_text(json.dumps(report, indent=2) + "\n")

@@ -29,6 +29,25 @@ def sha256(path):
     return digest.hexdigest()
 
 
+def extract_label_boxes():
+    """Archive the Tableau annotations separately from the City's boundaries."""
+    workbook = ROOT / "tableau/Twenty Years' Notice - Tableau Workbook.twbx"
+    member = "Data/story/land.geojson"
+    with zipfile.ZipFile(workbook) as archive:
+        features = json.loads(archive.read(member))["features"]
+    boxes = [f for f in features if f["properties"]["nb_name"].startswith("box|")]
+    if len(boxes) != 48:
+        raise ValueError(f"Expected 48 Tableau label boxes, found {len(boxes)}")
+    labels = INPUTS / "tableau_label_boxes.geojson"
+    labels.write_text(json.dumps({"type": "FeatureCollection", "features": boxes}) + "\n", encoding="utf-8")
+    return {
+        "source": workbook.relative_to(ROOT).as_posix(),
+        "member": member,
+        "workbook_sha256": sha256(workbook),
+        "selection": "48 features with nb_name starting with 'box|', in workbook order. These are label backgrounds for story points 2 and 7.",
+    }
+
+
 def extract_census(path):
     """Select Toronto/York DAs and published total/65+ counts; keep suppression."""
     if sha256(path) != CENSUS_SHA256:
@@ -100,6 +119,7 @@ def package_project(project):
         shutil.copyfile(raw / name, INPUTS / name)
     city = next(x for x in json.loads((project / "data_audit_2026-11-26/fresh_downloads.json").read_text())
                 if x["file"] == "city_historical_140.geojson")
+    label_boxes = extract_label_boxes()
     provenance = {
         "snapshot_date": "2026-11-25",
         "gtfs_subset_rows": counts,
@@ -107,6 +127,7 @@ def package_project(project):
         "census_note": "Previously extracted published values, preserving suppression symbols. Re-extraction code and original national ZIP checksum are provided. The national ZIP is not bundled.",
         "census_original_sha256": CENSUS_SHA256,
         "city_basemap": city,
+        "tableau_label_boxes": label_boxes,
         "files": {p.name: sha256(p) for p in sorted(INPUTS.iterdir()) if p.is_file() and p.name != "source_provenance.json"},
     }
     (INPUTS / "source_provenance.json").write_text(json.dumps(provenance, indent=2) + "\n")

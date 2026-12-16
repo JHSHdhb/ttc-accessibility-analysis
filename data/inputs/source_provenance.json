@@ -15,11 +15,18 @@
     "bytes": 2007772,
     "sha256": "7a913944c4bfacc0d454e1f737bc6805af573573bf7227805362bb8893dae5e7"
   },
+  "tableau_label_boxes": {
+    "source": "tableau/Twenty Years' Notice - Tableau Workbook.twbx",
+    "member": "Data/story/land.geojson",
+    "workbook_sha256": "086f897e81921a3e54b6648cdefa094a6bf2dc14638fc17af843704696b179a4",
+    "selection": "48 features with nb_name starting with 'box|', in workbook order. These are label backgrounds for story points 2 and 7."
+  },
   "files": {
     "census_age_toronto_york.json": "4dd5d68b8c6eb8245a25ad9f357fa1b05d8d73b03f2649c3525300ff6931f40c",
     "da_boundaries_toronto_york.geojson.gz": "5f179c66458672e0a65bbfa2306ce018ee852b73029e1ab604fbd8829cc0837d",
     "download_manifest.json": "26c32595cced9ee3890252dc530417d2db75360881d3adeb9be4e300f1d1fbdf",
     "neighbourhoods_140.geojson.gz": "f37ecf7f0447972053bee1319cc69843c09e0159d7368ffa434039347ede8280",
+    "tableau_label_boxes.geojson": "b0dc74a90283848555ff4049e4f06bf78d68416b2946e502051599d0f6381461",
     "ttc_easier_access_dec2024.pdf": "088a4408e0c06a01105e0822385e3e91ced66908c5351de9684cd6b27809c99a",
     "ttc_gtfs.zip": "63c099cbf023c469c06c9beae75a4a345c8dfdeb025b388dc6e194542a1d6d2a"
   }

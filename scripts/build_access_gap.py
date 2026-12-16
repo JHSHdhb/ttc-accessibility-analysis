@@ -17,8 +17,8 @@ from pathlib import Path
 
 import numpy as np
 from pyproj import Geod, Transformer
+from shapely import transform
 from shapely.geometry import shape
-from shapely.ops import transform
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / 'data/processed'
@@ -145,7 +145,7 @@ def main():
         if population <= 0:
             excluded.append(dict(DAUID=props['DAUID'], reason='Non-positive total age population', published=a))
             continue
-        geom = transform(to_utm, shape(f['geometry']))
+        geom = transform(shape(f['geometry']), to_utm, interleaved=False)
         assert geom.is_valid
         point = geom.centroid
         method = 'Area centroid (UTM 17N)'
@@ -171,21 +171,14 @@ def main():
     included = [r for r in rows if r['within_800m']]
     m = metrics(rows, 800)
     cohort_share = m['population_65_plus'] / m['population_all_ages']
-    # Three illustrative DAs, chosen reproducibly: above the cohort-wide age share,
-    # at least 500 m added distance; largest older population, distinct nearest stations.
-    candidates = sorted([r for r in included if r['share_65_plus'] >= cohort_share and r['access_gap_m'] >= 500],
-                        key=lambda r: (-r['population_65_plus'], -r['access_gap_m'], r['DAUID']))
-    cases, used = [], set()
-    for r in candidates:
-        if r['nearest_subway'] in used:
-            continue
-        used.add(r['nearest_subway'])
-        r['case_number'] = str(len(cases) + 1)
-        r['case_label'] = r['case_number'] + '  ' + r['nearest_subway'] + ' area'
-        cases.append(r)
-        if len(cases) == 3:
-            break
+    # Story point 6 ranks areas by the number of older residents above the 500 m line.
+    # Multiple DAs may share a nearest station.
+    cases = sorted((r for r in included if r['access_gap_m'] > 500),
+                   key=lambda r: (-r['population_65_plus'], -r['access_gap_m'], r['DAUID']))[:3]
     assert len(cases) == 3
+    for number, r in enumerate(cases, 1):
+        r['case_number'] = str(number)
+        r['case_label'] = r['nearest_subway'] + ' area'
     write_csv('da_access_gap_all.csv', rows)
     write_csv('da_access_gap_800m.csv', included)
     write_csv('highlighted_cases.csv', cases)
@@ -212,7 +205,7 @@ def main():
                                 cohort='Toronto and York Region 2021 DAs whose representative point is within 800 m of any subway site. Each DA counted once. All its age-65+ population assigned to that point; no areal population interpolation.',
                                 coverage='Sum(age65+) where nearest elevator-equipped site <=800 m / sum(age65+) where nearest any subway site <=800 m.',
                                 extra_distance='Sum(age65+) among included DAs with d_elevator > d_any (numerical tolerance 1e-6 m). Does not imply every resident needs step-free access or uses the subway.',
-                                cases='Among included DAs with age65+ share at least cohort-wide share and gap >=500 m: largest age65+ populations, one per nearest station; top three.',
+                                cases='The three DAs in the 800 m cohort with the most residents aged 65+ and an access gap over 500 m. Ties favour a larger gap, then a lower DAUID.',
                                 limitations='Ecological spatial estimate with 2021 residents and January 2025 infrastructure. Ignores elevator outages, accessible buses, trip destinations, route connectivity, street obstacles, slopes, entrance position and within-DA population distribution. Age is not disability status. Associations are descriptive, not causal.',
                                 census_source=AGE_URL,
                                 spadina_sources=['https://cdn.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Public-Meetings/Board/2010/February-17/Reports/Accessible_Transit_S.pdf', 'https://www.ttc.ca/about-the-ttc/projects-and-plans/Spadina'],

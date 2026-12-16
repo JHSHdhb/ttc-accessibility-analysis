@@ -1,15 +1,19 @@
-# Tableau story: pages 1-7
+# Twenty Years' Notice
 
-**[View the complete seven-page story (PDF)](Tableau_Story_1-7.pdf)**
+[Read the seven-page PDF](Tableau_Story_1-7.pdf) · [Download the PowerPoint](INF451%20DA3%20-%20Twenty%20Years%27%20Notice%20-%20Slides.pptx?raw=true) · [Download the interactive Tableau workbook](../../tableau/Twenty%20Years%27%20Notice%20-%20Tableau%20Workbook.twbx?raw=true)
 
-The PDF combines the seven screenshots supplied on November 30, 2026, in narrative order. Each page contains one complete screenshot at its original aspect ratio. Images are embedded at full resolution without cropping or retouching.
+The PowerPoint opens with a title slide. The seven PNGs below come directly from slides 2–8. The PDF preserves each full 2880 × 1680 image on its own page and includes a bookmark for each story point.
 
-1. [A trip needs two elevators](01-one-trip.png)
-2. [2005: a 20-year deadline](02-the-promise.png)
-3. [January 2025: 13 stations missed](03-the-deadline.png)
-4. [Half the pace it needed](04-the-pace.png)
-5. [Quiet stations waited longest](05-the-wait.png)
-6. [Subway near, elevator far](06-the-access-gap.png)
-7. [Count trips, not stations](07-the-ask.png)
+| Page | View full image | What it shows |
+| ---: | --- | --- |
+| 1 | [A trip needs two elevators](01-one-trip.png) | The trip from Bloor-Yonge to Old Mill |
+| 2 | [The twenty-year deadline](02-the-promise.png) | Which stations had elevators in 2005 |
+| 3 | [Deadline day](03-the-deadline.png) | The 13 stations that lacked full step-free access on January 1, 2025 |
+| 4 | [The pace of construction](04-the-pace.png) | Elevator installations compared with the pace needed to finish on time |
+| 5 | [Who waited longest](05-the-wait.png) | How opening dates varied with ridership |
+| 6 | [Subway near, elevator far](06-the-access-gap.png) | Extra distance to an elevator in 804 Census areas |
+| 7 | [Step-free trips](07-the-ask.png) | Which destinations riders could reach from College in the November 2026 snapshot |
 
-The two earlier `.jpg` map captures and their [provenance record](provenance.json) remain archived here; the main README now links to the complete story PDF.
+## Earlier map captures
+
+The [deadline map](01-deadline-map.jpg) and [trip map](02-trip-access-map.jpg) predate these slides. Their [provenance record](provenance.json) compares the original captures with the [November 30 workbook](https://github.com/JHSHdhb/ttc-accessibility-analysis/blob/c3a72cf3629efe7238b1278d2a031372019285c6/tableau/Twenty_Years_Notice_story_Final.twbx). See the [validation report](../../reports/validation.json) for the current workbook.
